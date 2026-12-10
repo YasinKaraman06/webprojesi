@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TazeSofra - Modern Yemek Tarifleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- Üst Menü -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-badge">🔥</span>
+      <span>Taze<strong>Sofra</strong></span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero" class="active-link">Keşfet</a>
+      <a href="#recipes">Tarifler</a>
+      <button type="button" class="fav-badge-nav" id="favFilterToggle">❤️ Favoriler (0)</button>
+    </nav>
+  </header>
+
+  <!-- Hero Bölümü -->
+  <section class="hero" id="hero">
+    <span class="hero-tag">✨ Günün Lezzetleri</span>
+    <h1>Damak Tadına Uygun <br><span class="gradient-text">Taptaze Tarifler</span></h1>
+    <p>Dakikalar içinde hazırlayabileceğin nefis lezzetleri keşfetmeye başla.</p>
+    
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Tarif veya malzeme ara (ör: mercimek, fırın)...">
+      <button type="button" class="clear-search-btn" id="clearSearch">&times;</button>
+    </div>
+  </section>
+
+  <!-- Kategori Filtre ve Sıralama Çubuğu -->
+  <section class="filter-section" id="recipes">
+    <div class="controls-bar">
+      <div class="filter-container">
+        <button type="button" class="filter-btn active" data-category="all">🍽️ Tümü</button>
+        <button type="button" class="filter-btn" data-category="ana-yemek">🥩 Ana Yemek</button>
+        <button type="button" class="filter-btn" data-category="tatli">🍰 Tatlılar</button>
+        <button type="button" class="filter-btn" data-category="corba">🍲 Çorbalar</button>
+        <button type="button" class="filter-btn" data-category="fit">🥑 Fit & Sağlıklı</button>
+      </div>
+
+      <!-- YENİ: Sıralama Seçeneği -->
+      <div class="sort-box">
+        <label for="sortSelect">Sırala:</label>
+        <select id="sortSelect">
+          <option value="default">Varsayılan</option>
+          <option value="time-asc">⏱️ Süre: En Hızlı</option>
+          <option value="time-desc">⏳ Süre: En Uzun</option>
+          <option value="rating-desc">⭐ En Yüksek Puan</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarif Listesi -->
+  <main class="recipe-section">
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </main>
+
+  <!-- Tarif Detay Modalı -->
+  <div class="modal" id="recipeModal">
+    <div class="modal-card">
+      <button type="button" class="close-btn" id="closeModal">&times;</button>
+      <div class="modal-header-img">
+        <img id="modalImg" src="" alt="Yemek">
+        <span class="modal-badge" id="modalCategoryBadge"></span>
+      </div>
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <div class="modal-stats" id="modalStats"></div>
+
+        <!-- YENİ ETKİLEŞİM 1: İnteraktif Puanlama -->
+        <div class="rating-box">
+          <span>Bu tarifi puanla:</span>
+          <div class="stars" id="starContainer">
+            <button type="button" class="star-btn" data-star="1">★</button>
+            <button type="button" class="star-btn" data-star="2">★</button>
+            <button type="button" class="star-btn" data-star="3">★</button>
+            <button type="button" class="star-btn" data-star="4">★</button>
+            <button type="button" class="star-btn" data-star="5">★</button>
+          </div>
+          <span class="rating-feedback" id="ratingFeedback"></span>
+        </div>
+
+        <!-- YENİ ETKİLEŞİM 2: Dinamik Porsiyon Hesaplayıcı -->
+        <div class="modal-section">
+          <div class="section-header-row">
+            <h3>🛒 Gerekli Malzemeler</h3>
+            <div class="portion-control">
+              <button type="button" id="decreasePortion">-</button>
+              <span id="portionText">2 Kişilik</span>
+              <button type="button" id="increasePortion">+</button>
+            </div>
+          </div>
+          <ul class="ingredient-list" id="modalIngredients"></ul>
+        </div>
+        
+        <div class="modal-section">
+          <h3>👨‍🍳 Adım Adım Hazırlanışı</h3>
+          <ol class="step-list" id="modalInstructions"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>TazeSofra &copy; 2026 — Web Projesi Yönetimi Dersi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
