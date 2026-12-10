@@ -54,3 +54,10 @@ Bu projede, farklı beslenme tiplerine (Etli, Vejetaryen, Glutensiz) hitap eden,
 
 ## Sonuç ve Kazanımlar
 Yapay zeka doğrudan bitmiş bir proje vermek yerine, verilen spesifik komutlarla bir "kodlama partneri" olarak kullanılmıştır. Projenin mimarisi, klasör düzeni, görsel varlıkları ve versiyon kontrol (GitHub) aşamaları tamamen manuel olarak yönetilmiştir.
+
+## Güncelleme - 10 Aralık 2026 (Arayüz Yenileme ve Branch Yönetimi)
+
+### Yapılan Geliştirmeler ve AI Kullanımı
+* **Arayüz ve Tasarım Güncellemesi:** TazeSofra web uygulaması için modern arka plan efektleri (blob animasyonları), güncellenmiş navigasyon barı ve responsive kart yapısı (`index.html`, `style.css`) AI desteğiyle yeniden düzenlendi.
+* **Kullanıcı Etkileşimi Özellikleri:** Dinamik porsiyon hesaplayıcı, yıldız puanlama sistemi, arama/kategori filtreleme ve favori tarif yönetimi (`script.js`) entegre edildi.
+* **Git ve Branch Yapılandırması:** Proje geliştirme süreci modüler hale getirilerek `main` ana dalına ek olarak `feature/arama-filtreleme-siralama` ve `feature/kullanici-etkilesimi` dalları oluşturuldu. Yerel dosyalar ile uzak depo arasındaki çakışmalar (`merge conflict`) çözülerek GitHub Pages canlı yayını güncellendi.
