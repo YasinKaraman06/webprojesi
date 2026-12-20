@@ -1,4 +1,4 @@
-const recipes = [
+const defaultRecipes = [
   {
     id: 1,
     title: "Mercimek Çorbası",
@@ -147,6 +147,81 @@ const recipes = [
   }
 ];
 
+// Kategori adını ana sitedeki filtre değerleriyle eşleştir
+function normalizeCategory(cat) {
+  const value = String(cat || "").trim().toLocaleLowerCase("tr");
+  if (value.includes("çorba") || value === "corba") return "corba";
+  if (value.includes("ana") || value === "ana-yemek") return "ana-yemek";
+  if (value.includes("tatlı") || value === "tatli") return "tatli";
+  if (value.includes("salata") || value.includes("fit") || value.includes("kahvaltı")) return "fit";
+  return "ana-yemek";
+}
+
+// Admin Panelinden gelen localStorage tariflerini ana site formatına çevir ve birleştir
+function loadAllRecipes() {
+  const merged = [...defaultRecipes];
+  const existingTitles = new Set(
+    merged.map(r => String(r.title).trim().toLocaleLowerCase("tr"))
+  );
+
+  try {
+    const saved = localStorage.getItem("tazesofra_tarifler");
+    if (!saved) return merged;
+
+    const adminList = JSON.parse(saved);
+    if (!Array.isArray(adminList)) return merged;
+
+    let nextNumericId = 1000;
+    adminList.forEach(item => {
+      const title = String(item.title || "").trim();
+      const titleKey = title.toLocaleLowerCase("tr");
+      if (!title || existingTitles.has(titleKey)) return;
+
+      existingTitles.add(titleKey);
+      const timeNum = Number(item.time) || 20;
+      const portionNum = Number(item.servings) || 2;
+
+      const parsedIngredients = String(item.ingredients || "")
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(line => {
+          const match = line.match(/^(\d+(?:[.,]\d+)?)\s*(.+)$/);
+          if (match) {
+            return { amount: parseFloat(match[1].replace(",", ".")), unit: match[2] };
+          }
+          return { amount: 1, unit: line };
+        });
+
+      const parsedInstructions = String(item.instructions || "")
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      merged.unshift({
+        id: nextNumericId++,
+        title,
+        category: normalizeCategory(item.category),
+        time: `${timeNum} dk`,
+        timeMinutes: timeNum,
+        rating: 4.8,
+        difficulty: item.difficulty || "Orta",
+        desc: `${item.category || "Özel"} kategorisinde, yönetim panelinden eklenen lezzetli tarif.`,
+        image: item.image || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
+        basePortion: portionNum,
+        ingredients: parsedIngredients.length ? parsedIngredients : [{ amount: 1, unit: "Malzeme belirtilmedi" }],
+        instructions: parsedInstructions.length ? parsedInstructions : ["Hazırlanış bilgisi belirtilmedi."]
+      });
+    });
+  } catch {
+    return merged;
+  }
+
+  return merged;
+}
+
+const recipes = loadAllRecipes();
+
 let favorites = [];
 let userRatings = {};
 let showOnlyFavorites = false;
@@ -191,11 +266,14 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    list.forEach(item => {
+    list.forEach((item, index) => {
       const isFav = favorites.includes(item.id);
       const displayRating = userRatings[item.id] ? `${userRatings[item.id]}.0 (Sen)` : item.rating;
       const card = document.createElement("article");
       card.className = "card";
+      card.style.opacity = "0";
+      card.style.transform = "translateY(14px)";
+      card.style.transition = "opacity 0.35s ease, transform 0.35s ease";
       card.innerHTML = `
         <div class="card-image-box">
           <img src="${item.image}" alt="${item.title}">
@@ -217,6 +295,11 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
       `;
       recipeGrid.appendChild(card);
+
+      setTimeout(() => {
+        card.style.opacity = "1";
+        card.style.transform = "translateY(0)";
+      }, 30 * index);
     });
 
     attachCardEvents();
@@ -245,7 +328,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Arama + Kategori + Favori + Sıralama Tek Merkezde
   function applyFiltersAndSort() {
     const activeBtn = document.querySelector(".filter-btn.active");
     const activeCategory = activeBtn ? activeBtn.getAttribute("data-category") : "all";
@@ -270,7 +352,6 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
 
-    // Sıralama Mantığı
     if (sortBy === "time-asc") {
       filtered.sort((a, b) => a.timeMinutes - b.timeMinutes);
     } else if (sortBy === "time-desc") {
@@ -319,7 +400,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Dinamik Malzeme Listesi Güncelleme
   function renderIngredients() {
     if (!currentModalRecipe) return;
     portionText.textContent = `${currentPortion} Kişilik`;
@@ -347,7 +427,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Yıldız Puanlama Etkileşimi
   function updateStarUI(score) {
     starButtons.forEach(btn => {
       const val = parseInt(btn.getAttribute("data-star"));
