@@ -61,3 +61,9 @@ Yapay zeka doğrudan bitmiş bir proje vermek yerine, verilen spesifik komutlarl
 * **Arayüz ve Tasarım Güncellemesi:** TazeSofra web uygulaması için modern arka plan efektleri (blob animasyonları), güncellenmiş navigasyon barı ve responsive kart yapısı (`index.html`, `style.css`) AI desteğiyle yeniden düzenlendi.
 * **Kullanıcı Etkileşimi Özellikleri:** Dinamik porsiyon hesaplayıcı, yıldız puanlama sistemi, arama/kategori filtreleme ve favori tarif yönetimi (`script.js`) entegre edildi.
 * **Git ve Branch Yapılandırması:** Proje geliştirme süreci modüler hale getirilerek `main` ana dalına ek olarak `feature/arama-filtreleme-siralama` ve `feature/kullanici-etkilesimi` dalları oluşturuldu. Yerel dosyalar ile uzak depo arasındaki çakışmalar (`merge conflict`) çözülerek GitHub Pages canlı yayını güncellendi.
+
+
+## Güncelleme - Admin Paneli ve CRUD İşlemleri
+* **Yönetim Paneli:** `admin.html`, `admin.css` ve `admin.js` dosyalarıyla Dashboard, istatistik kartları, tablo içi arama, zorunlu alan kontrolü ve onaylı silme özellikleri eklendi.
+* **Veri Kalıcılığı ve Entegrasyon:** `localStorage` (`tazesofra_tarifler`) kullanılarak hem `admin.js` hem de `script.js` tek bir veri kaynağından (`TS-101` – `TS-106` başlangıç tarifleriyle) beslenecek şekilde düzenlendi.
+* **Hata Giderme:** Çift listeleme, kart boyut/animasyon uyumsuzluğu ve ana site–yönetim paneli arasındaki veri senkronizasyon sorunları çözüldü.
